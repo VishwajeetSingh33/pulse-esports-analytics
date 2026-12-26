@@ -1,0 +1,52 @@
+[
+  {
+    "q": "Why did viewership decline during the semifinals, and which matches experienced the highest audience drop-off?",
+    "response": "Matched question   /   Why did viewers leave during the semifinals and which matches had the highest drop-off?Observed · SQL 05, 07, 08   From minute 32 to 35, semifinals lost 20.55% of active viewers versus 8.55% in groups. Largest match losses overall were M03 (46.05%), M09 (37.5%), M13 (27.8%). Among semifinal viewers, 70.57% with a stall left versus 5.22% without one.Hypothesis & test   Playback disruption may explain the gap. The simulator deliberately links stalls and exits. Check player logs and test a fallback feed before drawing conclusions about real viewers.",
+    "result": "PASS"
+  },
+  {
+    "q": "What is our peak concurrent audience?",
+    "response": "Matched question   /   What was peak concurrency?Observed · SQL 02   5,509 simultaneous viewers in M15 at minute 26.",
+    "result": "PASS"
+  },
+  {
+    "q": "Average watch time?",
+    "response": "Matched question   /   How long did viewers watch on average?Observed · SQL 01   33.36 minutes per session across 100,000 sessions.",
+    "result": "PASS"
+  },
+  {
+    "q": "How many distinct viewers?",
+    "response": "Matched question   /   How many unique viewers watched?Observed · SQL 01   35,739 distinct viewers across 100,000 sessions.",
+    "result": "PASS"
+  },
+  {
+    "q": "Top tournament by total watch hours?",
+    "response": "Matched question   /   Which tournament led on watch hours?Observed · SQL 04   Mumbai led with 14,004.5 watch hours.",
+    "result": "PASS"
+  },
+  {
+    "q": "Top game by engagement?",
+    "response": "Matched question   /   Which game had the most chat per hour?Observed · SQL 10   Siege led with 5.01 messages per viewer-hour.",
+    "result": "PASS"
+  },
+  {
+    "q": "Which team leads in chat?",
+    "response": "Matched question   /   Which team had the most active supporters?Observed · SQL 11   Volt supporters sent 5.87 messages per viewer-hour, the highest rate.",
+    "result": "PASS"
+  },
+  {
+    "q": "Compare ad click through rates",
+    "response": "Matched question   /   Which ad format had the best CTR?Observed · SQL 12   Overlay 3.69% (1,283 clicks on 34,739 impressions) • Spot 1.99% (687 clicks on 34,523 impressions).Hypothesis & test   Overlays may preserve attention. Compare conversions and sponsor value in a live randomized test.",
+    "result": "PASS"
+  },
+  {
+    "q": "Stall incidence by device?",
+    "response": "Matched question   /   Which device had more playback stalls?Observed · SQL 09   Mobile 13.81% • Desktop 8.94% of sessions active at minute 32 experienced a stall.Hypothesis & test   Test lower initial bitrates on mobile connections.",
+    "result": "PASS"
+  },
+  {
+    "q": "Overall completion rate?",
+    "response": "Matched question   /   What share stayed to the end?Observed · SQL 01   38.78% of sessions reached minute 60, including late arrivals.",
+    "result": "PASS"
+  }
+]

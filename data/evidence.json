@@ -1,0 +1,79 @@
+[
+  {
+    "q": "Why did viewers leave during the semifinals and which matches had the highest drop-off?",
+    "tags": "semifinal semis decline dropoff loss exits worst matches why stalls interruptions",
+    "fact": "From minute 32 to 35, semifinals lost 20.55% of active viewers versus 8.55% in groups. Largest match losses overall were M03 (46.05%), M09 (37.5%), M13 (27.8%). Among semifinal viewers, 70.57% with a stall left versus 5.22% without one.",
+    "sql": "05, 07, 08",
+    "idea": "Playback disruption may explain the gap. The simulator deliberately links stalls and exits. Check player logs and test a fallback feed before drawing conclusions about real viewers."
+  },
+  {
+    "q": "What was peak concurrency?",
+    "tags": "peak concurrent ccv audience maximum simultaneous",
+    "fact": "5,509 simultaneous viewers in M15 at minute 26.",
+    "sql": "02",
+    "idea": ""
+  },
+  {
+    "q": "How long did viewers watch on average?",
+    "tags": "mean time duration watch minutes",
+    "fact": "33.36 minutes per session across 100,000 sessions.",
+    "sql": "01",
+    "idea": ""
+  },
+  {
+    "q": "How many unique viewers watched?",
+    "tags": "distinct reach unique people",
+    "fact": "35,739 distinct viewers across 100,000 sessions.",
+    "sql": "01",
+    "idea": ""
+  },
+  {
+    "q": "Which tournament led on watch hours?",
+    "tags": "cup tournament total hours performance",
+    "fact": "Mumbai led with 14,004.5 watch hours.",
+    "sql": "04",
+    "idea": ""
+  },
+  {
+    "q": "Which game had the most chat per hour?",
+    "tags": "games game engagement",
+    "fact": "Siege led with 5.01 messages per viewer-hour.",
+    "sql": "10",
+    "idea": ""
+  },
+  {
+    "q": "Which team had the most active supporters?",
+    "tags": "team fans chat engagement",
+    "fact": "Volt supporters sent 5.87 messages per viewer-hour, the highest rate.",
+    "sql": "11",
+    "idea": ""
+  },
+  {
+    "q": "Which ad format had the best CTR?",
+    "tags": "ads clicks advertising creative click through overlay spot",
+    "fact": "Overlay 3.69% (1,283 clicks on 34,739 impressions) \u2022 Spot 1.99% (687 clicks on 34,523 impressions).",
+    "sql": "12",
+    "idea": "Overlays may preserve attention. Compare conversions and sponsor value in a live randomized test."
+  },
+  {
+    "q": "Which device had more playback stalls?",
+    "tags": "device mobile desktop interruptions buffering",
+    "fact": "Mobile 13.81% \u2022 Desktop 8.94% of sessions active at minute 32 experienced a stall.",
+    "sql": "09",
+    "idea": "Test lower initial bitrates on mobile connections."
+  },
+  {
+    "q": "What share stayed to the end?",
+    "tags": "completion finished end retention overall",
+    "fact": "38.78% of sessions reached minute 60, including late arrivals.",
+    "sql": "01",
+    "idea": ""
+  },
+  {
+    "q": "When was the largest one-minute decline?",
+    "tags": "single minute sudden biggest fall",
+    "fact": "M03 lost a net 508 viewers going into minute 33.",
+    "sql": "14",
+    "idea": ""
+  }
+]

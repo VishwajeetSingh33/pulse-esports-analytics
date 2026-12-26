@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Pulse • Esports analytics</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #0b1018;
+      color: #f5f7ff;
+      margin: 0 auto;
+      max-width: 1290px;
+      padding: 0 4% 50px;
+      font: 15px system-ui;
+    }
+    header,
+    nav,
+    .row,
+    .line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 23px 0;
+      border-bottom: 1px solid #263041;
+      justify-content: space-between;
+    }
+    strong {
+      font-size: 21px;
+      letter-spacing: 3px;
+    }
+    i,
+    b {
+      color: #5feac4;
+    }
+    small,
+    footer {
+      font-size: 12px;
+      color: #a1b0c8;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      background: #192233;
+      border: 1px solid #303d52;
+      border-radius: 9px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    button:hover,
+    .on {
+      background: #5feac4;
+      color: #091624;
+    }
+    nav button {
+      border: 0;
+      font-size: 14px;
+    }
+    .row {
+      justify-content: space-between;
+      margin: 23px 0;
+    }
+    h1 {
+      font-size: clamp(26px, 3vw, 38px);
+      letter-spacing: -1.4px;
+      margin: 4px 0;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 0 0 7px;
+    }
+    section,
+    article,
+    details {
+      background: #131c2a;
+      border: 1px solid #253146;
+      padding: 20px;
+      border-radius: 16px;
+      min-width: 0;
+    }
+    .grid,
+    .metrics {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 15px;
+      margin: 16px 0;
+    }
+    .metrics {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    article span {
+      display: block;
+      font-size: 29px;
+      font-weight: 650;
+      margin-top: 6px;
+      letter-spacing: -1px;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: 83px 1fr 78px;
+      gap: 10px;
+      align-items: center;
+      margin: 15px 0;
+      font-size: 14px;
+    }
+    .bar div {
+      background: #263347;
+      border-radius: 6px;
+    }
+    .bar em {
+      display: block;
+      height: 10px;
+      border-radius: 6px;
+    }
+    .bar output {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      margin: 15px 0;
+    }
+    summary {
+      cursor: pointer;
+      color: #5feac4;
+      font-weight: 600;
+    }
+    input {
+      flex: 1;
+      min-width: 160px;
+      cursor: text;
+    }
+    .line {
+      margin: 15px 0;
+    }
+    p {
+      line-height: 1.55;
+      color: #d6dfec;
+    }
+    #ask select {
+      width: 100%;
+    }
+    footer {
+      margin-top: 22px;
+    }
+    table {
+      width: 100%;
+      text-align: right;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    td,
+    th {
+      padding: 10px;
+      border-bottom: 1px solid #283246;
+      white-space: nowrap;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    th {
+      color: #98abc6;
+      font-weight: 500;
+    }
+    section {
+      overflow: auto;
+    }
+    label {
+      color: #a1b0c8;
+    }
+    #answer {
+      border-left: 3px solid #a18afd;
+      padding-left: 15px;
+    }
+    a {
+      color: #5feac4;
+    }
+    @media (max-width: 800px) {
+      .metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      article,
+      section {
+        padding: 13px;
+      }
+      nav {
+        gap: 5px;
+      }
+      nav button {
+        padding: 9px;
+      }
+      article span {
+        font-size: 24px;
+      }
+    }
+  </style>
+  <header>
+    <strong><i>╱╱</i> PULSE</strong>
+    <nav></nav>
+    <small>SYNTHETIC DATA &nbsp; • &nbsp; 20 MATCHES</small>
+  </header>
+  <div class="row">
+    <div>
+      <small id="kicker"></small>
+      <h1></h1>
+    </div>
+    <div class="line">
+      <select aria-label="Tournament" id="cup">
+        <option value="">All tournaments</option></select
+      ><select aria-label="Stage" id="stage">
+        <option value="">All stages</option>
+        <option>Group</option>
+        <option>Semifinal</option>
+        <option>Final</option>
+      </select>
+    </div>
+  </div>
+  <main></main>
+  <details id="ask" open>
+    <summary>Ask Pulse &nbsp; / &nbsp; All tournaments and stages</summary>
+    <p>
+      Choose a question or type your own. Offline search retrieves the closest
+      verified metric from the full dataset.
+    </p>
+    <select id="examples" aria-label="Example questions"></select>
+    <form class="line">
+      <input
+        id="question"
+        placeholder="Why did viewership decline in the semifinals?"
+        aria-label="Your question"
+      /><button class="on">Ask ↗</button>
+    </form>
+    <div id="answer"></div>
+  </details>
+  <details style="margin-top:16px">
+    <summary>AI performance brief &nbsp; / &nbsp; Five recommendations</summary>
+    <p><small>ChatGPT · Full synthetic series · SQL 01–12 · Independent of filters</small></p>
+    <h2>Start with the semifinal feed</h2>
+    <p>Jaipur M03, Pune M09 and Delhi M13 account for 3,686 of 5,481 semifinal exits between minutes 32 and 35. Among semifinal viewers who stalled, 70.57% left within those three minutes. The rate was 5.22% for viewers without stalls. This association was built into the simulation. Live player logs are needed to test the explanation.</p>
+    <p><b>1 &nbsp; Rehearse failover.</b> Replay M03 on a test stream. Compare three-minute losses and latency using a backup feed.</p>
+    <p><b>2 &nbsp; Tune mobile playback.</b> Test a lower starting bitrate. Mobile stalls reached 13.81% versus 8.94% on desktop.</p>
+    <p><b>3 &nbsp; Pilot ad overlays.</b> Overlays drew 3.69% CTR versus 1.99% for spots. Confirm conversions and next-minute exits in a live test.</p>
+    <p><b>4 &nbsp; Invite fans to participate.</b> Trial supporter polls during Rift matches. Compare messages per viewer-hour with similar matches without polls.</p>
+    <p><b>5 &nbsp; Test a pre-break recap.</b> Group completion trailed finals by 12.25 percentage points. Compare minute-45 retention across similar group matches.</p>
+  </details>
+  <footer>
+    Vishwajeet Singh &nbsp; / &nbsp; Synthetic esports case study &nbsp; •
+    &nbsp; 60-minute matches &nbsp; • &nbsp; One session per viewer per match
+  </footer>
+  <script>
+    const D = DATA_JSON,
+      C = CARDS_JSON,
+      $ = (q) => document.querySelector(q),
+      fmt = (n) => n.toLocaleString("en-US", { maximumFractionDigits: 2 }),
+      pct = (n) => fmt(n * 100) + "%",
+      sum = (r, k) => r.reduce((a, b) => a + b[k], 0),
+      unique = (r, k) => [...new Set(r.map((x) => x[k]))],
+      mint = "#5feac4",
+      purple = "#ab95ff",
+      pink = "#ff947f";
+    let page = 0;
+    const tabs = ["Overview", "Retention", "Engagement"];
+    $("nav").innerHTML = tabs
+      .map(
+        (t, i) => '<button onclick="page=' + i + ';draw()">' + t + "</button>",
+      )
+      .join("");
+    for (let c of unique(D["06"], "cup")) $("#cup").add(new Option(c, c));
+    $("#cup").onchange = $("#stage").onchange = draw;
+    function block(title, sub, body) {
+      return (
+        "<section><h2>" +
+        title +
+        "</h2><small>" +
+        sub +
+        "</small>" +
+        body +
+        "</section>"
+      );
+    }
+    function bars(pairs, format = fmt, color = mint) {
+      let high = Math.max(...pairs.map((x) => x[1]));
+      return pairs
+        .sort((a, b) => b[1] - a[1])
+        .map(
+          ([k, v]) =>
+            `<div class="bar"><span>${k}</span><div><em style="width:${(100 * v) / (high || 1)}%;background:${color}"></em></div><output>${format(v)}</output></div>`,
+        )
+        .join("");
+    }
+    function curve(vals, ret) {
+      let max = ret ? 1 : Math.ceil(Math.max(...vals) / 500) * 500,
+        x = (i) => 55 + i * 8.75,
+        y = (v) => 205 - (185 * v) / max,
+        pts = vals.map((v, i) => x(i) + "," + y(v)).join(" ");
+      return `<svg viewBox="0 0 600 240" role="img" aria-label="Minute trend"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="${mint}" stop-opacity=".34"/><stop offset="1" stop-color="${mint}" stop-opacity="0"/></linearGradient></defs><g fill="#a1b0c8" font-size="13">${[0, 0.25, 0.5, 0.75, 1].map((v) => `<text x="0" y="${y(v * max) + 4}">${ret ? pct(v) : fmt(v * max)}</text><path stroke="#2b3648" d="M55 ${y(v * max)}h517"/>`).join("")}${[0, 10, 20, 30, 40, 50, 59].map((i) => `<text x="${x(i) - 6}" y="230">${i}m</text>`).join("")}</g><polygon points="55,205 ${pts} 571,205" fill="url(#fade)"/><polyline points="${pts}" fill="none" stroke="${mint}" stroke-width="3"/>${[
+        [20, "Ad"],
+        [32, "Stall check"],
+      ]
+        .map(
+          ([i, t]) =>
+            `<path d="M${x(i)} 20V205" stroke="${pink}" stroke-dasharray="4 5"/><text x="${x(i) + 4}" y="15" font-size="12" fill="${pink}">${t}</text>`,
+        )
+        .join(
+          "",
+        )}${vals.map((v, i) => `<rect x="${x(i) - 4}" width="9" height="210" fill="transparent"><title>Minute ${i} · ${ret ? pct(v) : fmt(v)}</title></rect>`).join("")}</svg>`;
+    }
+    function draw() {
+      document
+        .querySelectorAll("nav button")
+        .forEach((e, i) => (e.className = page === i ? "on" : ""));
+      $("#kicker").textContent =
+        "0" + (page + 1) + "   /   BROADCAST ANALYTICS";
+      $("h1").textContent = [
+        "Tournament overview",
+        "Where viewers leave",
+        "Fan activity & advertising",
+      ][page];
+      let r = D["06"].filter(
+          (x) =>
+            (!$("#cup").value || x.cup == $("#cup").value) &&
+            (!$("#stage").value || x.stage == $("#stage").value),
+        ),
+        ids = unique(r, "fixture"),
+        filter = (k) => D[k].filter((x) => ids.includes(x.fixture)),
+        sub = filter("19"),
+        S = (k) => sum(r, k),
+        rate = (rows, a, b) => sum(rows, a) / sum(rows, b),
+        group = (rows, key, f) =>
+          unique(rows, key).map((k) => [k, f(rows.filter((x) => x[key] == k))]),
+        loss = (x) => x.lost / x.eligible,
+        sorted = r.slice().sort((a, b) => loss(b) - loss(a)),
+        peak = Math.max(...r.map((x) => x.peak));
+      let metrics = [
+        [
+          ["Sessions", fmt(S("sessions"))],
+          ["Peak concurrent", fmt(peak)],
+          ["Avg watch", fmt(S("minutes") / S("sessions")) + " min"],
+          ["Stayed to end", pct(S("finishes") / S("sessions"))],
+        ],
+        [
+          ["Active at 32m", fmt(S("eligible"))],
+          ["Stalled at 32m", fmt(S("stalls"))],
+          ["Exits by 35m", fmt(S("lost"))],
+          ["3-min loss", pct(S("lost") / S("eligible"))],
+        ],
+        [
+          ["Chat messages", fmt(S("chats"))],
+          ["Impressions", fmt(S("impressions"))],
+          ["Clicks", fmt(S("clicks"))],
+          ["Ad CTR", pct(S("clicks") / S("impressions"))],
+        ],
+      ][page];
+      let html =
+        '<div class="metrics">' +
+        metrics
+          .map(
+            ([k, v]) =>
+              "<article><small>" +
+              k +
+              "</small><span>" +
+              v +
+              "</span></article>",
+          )
+          .join("") +
+        '</div><div class="grid">';
+      if (page < 2) {
+        let rows = filter(page ? "20" : "03"),
+          vals = Array.from({ length: 60 }, (_, m) => {
+            let a = rows.filter((x) => x.m === m);
+            return page
+              ? rate(a, "retained", "starters")
+              : sum(a, "ccv") / a.length;
+          });
+        html += block(
+          page ? "Opening audience retained" : "Average concurrent viewers",
+          page
+            ? "Share of minute-zero viewers still watching"
+            : "Mean per match at each elapsed minute · " +
+                r.length +
+                " matches",
+          curve(vals, page),
+        );
+        html += page
+          ? block(
+              "Highest drop-off",
+              "Share active at 32m gone by 35m · up to five matches",
+              bars(
+                sorted.slice(0, 5).map((x) => [x.fixture, loss(x)]),
+                pct,
+                pink,
+              ),
+            )
+          : block(
+              "Watch hours",
+              "Total by tournament",
+              bars(
+                group(r, "cup", (a) => sum(a, "minutes") / 60),
+                fmt,
+                purple,
+              ) +
+                "<p>Peak audience reached <b>" +
+                fmt(peak) +
+                "</b> in " +
+                r.find((x) => x.peak == peak).fixture +
+                ". The curve averages matches, so its high point can be lower.</p>",
+            );
+      } else {
+        for (let key of ["team", "game", "creative", "device"]) {
+          let ad = key === "creative",
+            dev = key === "device";
+          html += block(
+            {
+              team: "Supported team",
+              game: "Game",
+              creative: "Ad format",
+              device: "Playback stalls",
+            }[key],
+            ad
+              ? "Clicks per impression"
+              : dev
+                ? "Share of active sessions at minute 32"
+                : "Messages per viewer-hour",
+            bars(
+              group(key === "game" ? r : sub, key, (a) =>
+                ad
+                  ? rate(a, "clicks", "impressions")
+                  : dev
+                    ? rate(a, "stalls", "eligible")
+                    : 60 * rate(a, "chats", "minutes"),
+              ),
+              ad || dev ? pct : fmt,
+              dev ? pink : ad ? purple : mint,
+            ),
+          );
+        }
+      }
+      html += "</div>";
+      if (page === 1)
+        html += block(
+          "Stalls by device",
+          "Share of viewers active at minute 32 who experienced a stall",
+          bars(
+            group(sub, "device", (a) => rate(a, "stalls", "eligible")),
+            pct,
+            purple,
+          ),
+        );
+      $("main").innerHTML = html + "<br>";
+      let l = $("#ledger") || document.createElement("div");
+      l.id = "ledger";
+      $("#ask").after(l);
+      l.innerHTML =
+        "<br>" +
+        block(
+          "Match breakdown",
+          "Ranked by drop-off from minute 32 to 35",
+          "<table><tr>" +
+            [
+              "Match",
+              "Cup",
+              "Stage",
+              "Peak",
+              "Avg min",
+              "To end",
+              "Drop-off",
+              "Ad CTR",
+            ]
+              .map((k) => "<th>" + k + "</th>")
+              .join("") +
+            "</tr>" +
+            sorted
+              .map(
+                (x) =>
+                  "<tr>" +
+                  [
+                    x.fixture,
+                    x.cup,
+                    x.stage,
+                    fmt(x.peak),
+                    fmt(x.minutes / x.sessions),
+                    pct(x.finishes / x.sessions),
+                    pct(loss(x)),
+                    pct(x.clicks / x.impressions),
+                  ]
+                    .map((v) => "<td>" + v + "</td>")
+                    .join("") +
+                  "</tr>",
+              )
+              .join("") +
+            "</table>",
+        );
+    }
+    draw();
+  </script>
+  <script>
+    const tokens = (s) => [
+      ...new Set(
+        s
+          .toLowerCase()
+          .replace(/drop[- ]off/g, "dropoff")
+          .match(/[a-z0-9]+/g)
+          ?.filter(
+            (t) =>
+              !"is it in on of how for the and had a at what did which when who to was most viewers per by during have many more our were"
+                .split(" ")
+                .includes(t),
+          )
+          .map((t) => t.replace(/s$/, "")) || [],
+      ),
+    ];
+    const docs = C.map((c) => tokens(c.q + " " + c.tags));
+    function search(q) {
+      if (
+        /revenue|profit|income|india|salary|\bage\b|gender|m\d+|jaipur|pune|delhi|mumbai|country|cost|forecast|roi|sales/i.test(
+          q,
+        )
+      )
+        return -1;
+      let terms = tokens(q),
+        score = docs.map(
+          (doc) =>
+            terms.reduce(
+              (n, t) =>
+                n +
+                (doc.includes(t)
+                  ? Math.log(
+                      12 / (docs.filter((d) => d.includes(t)).length + 1),
+                    )
+                  : 0),
+              0,
+            ) / Math.sqrt(doc.length),
+        );
+      return Math.max(...score) > 0 ? score.indexOf(Math.max(...score)) : -1;
+    }
+    function show(i) {
+      let a = C[i];
+      $("#answer").innerHTML = a
+        ? "<p><small>Matched question &nbsp; / &nbsp; " +
+          a.q +
+          "</small></p><p><b>Observed · SQL " +
+          a.sql +
+          "</b> &nbsp; " +
+          a.fact +
+          "</p>" +
+          (a.idea
+            ? "<p><b>Hypothesis & test</b> &nbsp; " + a.idea + "</p>"
+            : "")
+        : "<p>No supported metric found. Choose a question above.</p>";
+    }
+    C.forEach((a, i) => $("#examples").add(new Option(a.q, i)));
+    $("#examples").onchange = (e) => show(+e.target.value);
+    $("form").onsubmit = (e) => {
+      e.preventDefault();
+      let i = search($("#question").value);
+      $("#examples").selectedIndex = i;
+      show(i);
+    };
+    show(0);
+  </script>
+</html>

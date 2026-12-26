@@ -1,0 +1,141 @@
+{
+  "name": "Pulse",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "tables": [
+      {
+        "name": "Matches",
+        "columns": [
+          {
+            "name": "fixture",
+            "sourceColumn": "fixture",
+            "dataType": "string"
+          },
+          {
+            "name": "cup",
+            "sourceColumn": "cup",
+            "dataType": "string"
+          },
+          {
+            "name": "game",
+            "sourceColumn": "game",
+            "dataType": "string"
+          },
+          {
+            "name": "stage",
+            "sourceColumn": "stage",
+            "dataType": "string"
+          },
+          {
+            "name": "sessions",
+            "sourceColumn": "sessions",
+            "dataType": "int64"
+          },
+          {
+            "name": "minutes",
+            "sourceColumn": "minutes",
+            "dataType": "int64"
+          },
+          {
+            "name": "finishes",
+            "sourceColumn": "finishes",
+            "dataType": "int64"
+          },
+          {
+            "name": "eligible",
+            "sourceColumn": "eligible",
+            "dataType": "int64"
+          },
+          {
+            "name": "lost",
+            "sourceColumn": "lost",
+            "dataType": "int64"
+          },
+          {
+            "name": "stalls",
+            "sourceColumn": "stalls",
+            "dataType": "int64"
+          },
+          {
+            "name": "chats",
+            "sourceColumn": "chats",
+            "dataType": "int64"
+          },
+          {
+            "name": "impressions",
+            "sourceColumn": "impressions",
+            "dataType": "int64"
+          },
+          {
+            "name": "clicks",
+            "sourceColumn": "clicks",
+            "dataType": "int64"
+          },
+          {
+            "name": "peak",
+            "sourceColumn": "peak",
+            "dataType": "int64"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Peak CCV",
+            "expression": "MAX(Matches[peak])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Watch hours",
+            "expression": "SUM(Matches[minutes])/60",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Mean minutes",
+            "expression": "DIVIDE(SUM(Matches[minutes]),SUM(Matches[sessions]))",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Completion %",
+            "expression": "DIVIDE(SUM(Matches[finishes]),SUM(Matches[sessions]))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Loss %",
+            "expression": "DIVIDE(SUM(Matches[lost]),SUM(Matches[eligible]))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Stalled %",
+            "expression": "DIVIDE(SUM(Matches[stalls]),SUM(Matches[eligible]))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Chats per hour",
+            "expression": "DIVIDE(SUM(Matches[chats]),[Watch hours])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "CTR %",
+            "expression": "DIVIDE(SUM(Matches[clicks]),SUM(Matches[impressions]))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Ad views",
+            "expression": "SUM(Matches[impressions])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Matches",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [fixture = text, cup = text, game = text, stage = text, sessions = Int64.Type, minutes = Int64.Type, finishes = Int64.Type, eligible = Int64.Type, lost = Int64.Type, stalls = Int64.Type, chats = Int64.Type, impressions = Int64.Type, clicks = Int64.Type, peak = Int64.Type], {{\"M01\",\"Jaipur\",\"Rift\",\"Group\",3600,119157,1357,2347,194,101,7170,2468,83,2568},{\"M02\",\"Jaipur\",\"Rift\",\"Group\",4000,131770,1515,2577,223,127,9684,2713,73,2880},{\"M03\",\"Jaipur\",\"Rift\",\"Semifinal\",5100,140178,1128,3262,1502,2037,9646,3426,105,3653},{\"M04\",\"Jaipur\",\"Rift\",\"Semifinal\",5300,175587,2022,3411,306,159,11044,3618,109,3799},{\"M05\",\"Jaipur\",\"Rift\",\"Final\",7000,259791,3465,5071,370,245,15547,5137,139,5503},{\"M06\",\"Pune\",\"Siege\",\"Group\",3600,118857,1348,2322,181,94,9236,2453,81,2612},{\"M07\",\"Pune\",\"Siege\",\"Group\",4000,130910,1494,2541,216,117,12350,2694,64,2835},{\"M08\",\"Pune\",\"Siege\",\"Semifinal\",5100,166403,1911,3245,280,157,15480,3411,103,3631},{\"M09\",\"Pune\",\"Siege\",\"Semifinal\",5300,153880,1326,3392,1272,1688,11721,3599,102,3763},{\"M10\",\"Pune\",\"Siege\",\"Final\",7000,260654,3521,5110,335,234,20886,5105,138,5493},{\"M11\",\"Delhi\",\"Rift\",\"Group\",3600,117594,1294,2303,202,104,7108,2441,67,2572},{\"M12\",\"Delhi\",\"Rift\",\"Group\",4000,130390,1488,2526,212,109,9593,2674,73,2825},{\"M13\",\"Delhi\",\"Rift\",\"Semifinal\",5100,154552,1472,3281,912,1122,11261,3484,82,3695},{\"M14\",\"Delhi\",\"Rift\",\"Semifinal\",5300,176402,2058,3431,265,161,10863,3619,102,3840},{\"M15\",\"Delhi\",\"Rift\",\"Final\",7000,259579,3427,5090,366,240,15984,5132,160,5509},{\"M16\",\"Mumbai\",\"Siege\",\"Group\",3600,117988,1399,2294,193,91,8995,2404,57,2558},{\"M17\",\"Mumbai\",\"Siege\",\"Group\",4000,129772,1443,2533,241,143,12206,2749,85,2858},{\"M18\",\"Mumbai\",\"Siege\",\"Semifinal\",5100,166706,1914,3241,277,165,15704,3441,87,3649},{\"M19\",\"Mumbai\",\"Siege\",\"Semifinal\",5300,166959,1735,3413,667,769,12624,3573,110,3807},{\"M20\",\"Mumbai\",\"Siege\",\"Final\",7000,258842,3460,5068,343,213,20224,5121,150,5503}})"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

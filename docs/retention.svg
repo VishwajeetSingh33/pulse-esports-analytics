@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="Arial,sans-serif" fill="#edf5ff">
+<rect width="960" height="360" rx="18" fill="#101a29"/>
+<text x="36" y="40" font-size="15" fill="#59e8c2" font-weight="700">PULSE   /   JAIPUR SEMIFINALS</text>
+<text x="724" y="40" font-size="14" fill="#b2c3d9" font-weight="400">SYNTHETIC DATA   •   Q03</text>
+<text x="36" y="83" font-size="30" fill="white" font-weight="700">How many viewers stayed after minute 32?</text>
+<text x="36" y="112" font-size="17" fill="#b2c3d9" font-weight="400">Audience remaining as a share of viewers present at minute 32</text>
+<text x="36" y="159.0" font-size="16" fill="#b2c3d9" font-weight="400">100%</text>
+<path d="M94 154.0H760" stroke="#304159"/>
+<text x="36" y="229.0" font-size="16" fill="#b2c3d9" font-weight="400">75%</text>
+<path d="M94 224.0H760" stroke="#304159"/>
+<text x="36" y="299.0" font-size="16" fill="#b2c3d9" font-weight="400">50%</text>
+<path d="M94 294.0H760" stroke="#304159"/>
+<text x="80" y="332" font-size="16" fill="#b2c3d9" font-weight="400">32m</text>
+<text x="300" y="332" font-size="16" fill="#b2c3d9" font-weight="400">33m</text>
+<text x="520" y="332" font-size="16" fill="#b2c3d9" font-weight="400">34m</text>
+<text x="740" y="332" font-size="16" fill="#b2c3d9" font-weight="400">35m</text>
+<polyline points="100,154.0 320,197.6 540,240.5 760,282.9" fill="none" stroke="#ff997f" stroke-width="4"/>
+<circle cx="100" cy="154.0" r="6" fill="#ff997f"/>
+<circle cx="320" cy="197.60515021459227" r="6" fill="#ff997f"/>
+<circle cx="540" cy="240.5236051502146" r="6" fill="#ff997f"/>
+<circle cx="760" cy="282.9270386266095" r="6" fill="#ff997f"/>
+<text x="780" y="288.9270386266095" font-size="20" fill="#ff997f" font-weight="700">M03   53.95%</text>
+<polyline points="100,154.0 320,163.2 540,170.8 760,179.1" fill="none" stroke="#58dfbf" stroke-width="4"/>
+<circle cx="100" cy="154.0" r="6" fill="#58dfbf"/>
+<circle cx="320" cy="163.19378481383757" r="6" fill="#58dfbf"/>
+<circle cx="540" cy="170.82790970389914" r="6" fill="#58dfbf"/>
+<circle cx="760" cy="179.11873350923483" r="6" fill="#58dfbf"/>
+<text x="780" y="185.11873350923483" font-size="20" fill="#58dfbf" font-weight="700">M04   91.03%</text>
+</svg>
