@@ -3,7 +3,7 @@
 **PostgreSQL · Python · Power BI · Optional Gemini Q&A**  
 100,000 simulated sessions across 20 matches and four tournaments.
 
-[Download the project](https://github.com/VishwajeetSingh33/pulse-esports-analytics/archive/refs/heads/main.zip) · [Decision memo](SUMMARY.md) · [20 SQL queries](sql/analysis.sql) · [Power BI source](PowerBI) · [Assistant tests](tests/verified.json)
+[**Open live dashboard**](https://vishwajeetsingh33.github.io/pulse-esports-analytics/) · [Download the project](https://github.com/VishwajeetSingh33/pulse-esports-analytics/archive/refs/heads/main.zip) · [Decision memo](SUMMARY.md) · [20 SQL queries](sql/analysis.sql) · [Power BI source](PowerBI) · [Assistant tests](tests/verified.json)
 
 ## Where should the broadcast crew spend its last rehearsal?
 
@@ -19,7 +19,7 @@ Across all eight semifinals, 70.57% of viewers who encountered a stall left with
 
 ## Review in two minutes
 
-1. Open **docs/index.html** locally in a browser. No server, credentials or internet connection required.
+1. [Explore the dashboard online](https://vishwajeetsingh33.github.io/pulse-esports-analytics/) or open **docs/index.html** from the extracted ZIP for offline use.
 2. Choose **Retention**, Jaipur and Semifinal. Compare M03 with M04. The curve follows the original audience, while the match table counts everyone present at minute 32.
 3. Ask “Why did viewership decline during the semifinals, and which matches experienced the highest audience drop-off?” The assistant uses the entire series regardless of filters. Open the AI brief below the match table.
 4. Read [the decision memo](SUMMARY.md) for the five experiments, [the SQL](sql/analysis.sql) for calculations and [the evaluation](tests/verified.json) for actual offline answers.
